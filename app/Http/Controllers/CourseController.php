@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -18,6 +19,35 @@ class CourseController extends Controller
             : $request->user()->courses()->latest()->get();
 
         return view('course.list', compact('courses'));
+    }
+
+    // Search courses - Workshop 5
+    public function search(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'search' => 'nullable|string|max:255',
+        ]);
+
+        $search = trim($validated['search'] ?? '');
+
+        $user = $request->user();
+
+        // Admin can search all courses.
+        // Normal users can only search their own courses.
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        // Filter courses by name
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        // Retrieve matching courses
+        $courses = $query->latest()->get();
+
+        // Return matching courses as JSON
+        return response()->json($courses);
     }
 
     // Show create course form

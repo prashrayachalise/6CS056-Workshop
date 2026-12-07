@@ -27,10 +27,21 @@ Route::middleware('guest')->group(function () {
 // Protected Routes
 Route::middleware('auth')->group(function () {
 
+    // Student Search and Pagination - Workshop 5
+    Route::get('students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
+    // Student CRUD Routes
     Route::resource('students', StudentController::class);
 
+    // Course Search - Workshop 5
+    Route::get('courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
+    // Course CRUD Routes
     Route::resource('courses', CourseController::class);
 
+    // Logout Route
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 });
