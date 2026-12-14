@@ -1,26 +1,35 @@
-@props(['title' => 'Home'])
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ $title }} | Training Institute</title>
+    <title>Training Institute</title>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
 
+<body class="min-h-screen bg-gray-50 text-gray-900 flex flex-col">
+
+    <!-- Navigation Bar -->
     <x-navbar />
 
-    <main class="container">
-        <x-alert />
+    <!-- Main Application Content -->
+    <main class="flex-1 w-full">
 
-        {{ $slot }}
+        <div class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+
+            {{ $slot }}
+
+        </div>
+
     </main>
 
+    <!-- Footer -->
     <x-footer />
 
 </body>
+
 </html>

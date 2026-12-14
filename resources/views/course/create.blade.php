@@ -1,21 +1,52 @@
 <x-layouts.app title="Create Course">
 
-    <h1>Create Course</h1>
+    <div class="mx-auto w-full max-w-2xl">
 
-    <form action="{{ route('courses.store') }}" method="POST">
+        <!-- Page Heading -->
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">
+                Create Course
+            </h1>
 
-        @csrf
+            <p class="mt-2 text-sm text-gray-500">
+                Add a new course to the Training Institute.
+            </p>
+        </div>
 
-        @include('course._form')
+        <!-- Form Card -->
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
 
-        <button type="submit" class="btn">
-            Create Course
-        </button>
+            <form action="{{ route('courses.store') }}"
+                  method="POST"
+                  class="space-y-2">
 
-        <a href="{{ route('courses.index') }}">
-            Cancel
-        </a>
+                @csrf
 
-    </form>
+                @include('course._form')
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-center">
+
+                    <button
+                        type="submit"
+                        class="inline-flex w-full cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto"
+                    >
+                        Create Course
+                    </button>
+
+                    <a
+                        href="{{ route('courses.index') }}"
+                        class="inline-flex w-full items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 sm:w-auto"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </x-layouts.app>

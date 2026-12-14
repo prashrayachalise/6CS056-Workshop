@@ -1,94 +1,156 @@
-<x-layouts.app>
-    <div style="max-width: 450px; margin: 40px auto; padding: 25px;">
+<x-layouts.app title="Register">
 
-        <h1>Register</h1>
-        <p>Create your Training Institute account.</p>
+    <div class="mx-auto w-full max-w-md py-8 sm:py-12">
 
-        <form action="{{ route('register.submit') }}" method="POST">
-            @csrf
+        <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-            <!-- Name -->
-            <div style="margin-bottom: 15px;">
-                <label for="name">Full Name</label>
-                <input
-                    type="text"
-                    name="name"
-                    id="name"
-                    value="{{ old('name') }}"
-                    required
-                    autocomplete="name"
-                    style="display: block; width: 100%; padding: 10px;"
-                >
-                @error('name')
-                    <p style="color: red;">{{ $message }}</p>
-                @enderror
+            <!-- Heading -->
+            <div class="mb-8 text-center">
+
+                <h1 class="text-3xl font-bold text-gray-900">
+                    Create Account
+                </h1>
+
+                <p class="mt-2 text-sm text-gray-500">
+                    Join the Training Institute Management System.
+                </p>
+
             </div>
 
-            <!-- Email -->
-            <div style="margin-bottom: 15px;">
-                <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    value="{{ old('email') }}"
-                    required
-                    autocomplete="email"
-                    style="display: block; width: 100%; padding: 10px;"
-                >
-                @error('email')
-                    <p style="color: red;">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <!-- Password -->
-            <div style="margin-bottom: 15px;">
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    required
-                    minlength="8"
-                    autocomplete="new-password"
-                    style="display: block; width: 100%; padding: 10px;"
-                >
-                @error('password')
-                    <p style="color: red;">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <!-- Confirm Password -->
-            <div style="margin-bottom: 15px;">
-                <label for="password_confirmation">
-                    Confirm Password
-                </label>
-                <input
-                    type="password"
-                    name="password_confirmation"
-                    id="password_confirmation"
-                    required
-                    minlength="8"
-                    autocomplete="new-password"
-                    style="display: block; width: 100%; padding: 10px;"
-                >
-            </div>
-
-            <!-- Register Button -->
-            <button
-                type="submit"
-                style="padding: 10px 20px; cursor: pointer;"
+            <!-- Registration Form -->
+            <form
+                action="{{ route('register.submit') }}"
+                method="POST"
+                class="space-y-5"
             >
-                Register
-            </button>
-        </form>
+                @csrf
 
-        <p style="margin-top: 20px;">
-            Already have an account?
-            <a href="{{ route('login') }}">
-                Login here
-            </a>
-        </p>
+                <!-- Full Name -->
+                <div>
+                    <label
+                        for="name"
+                        class="mb-2 block text-sm font-semibold text-gray-700"
+                    >
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ old('name') }}"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                        class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    >
+
+                    @error('name')
+                        <p class="mt-2 text-sm text-red-600" role="alert">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                    <label
+                        for="email"
+                        class="mb-2 block text-sm font-semibold text-gray-700"
+                    >
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                        class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    >
+
+                    @error('email')
+                        <p class="mt-2 text-sm text-red-600" role="alert">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label
+                        for="password"
+                        class="mb-2 block text-sm font-semibold text-gray-700"
+                    >
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                        class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    >
+
+                    @error('password')
+                        <p class="mt-2 text-sm text-red-600" role="alert">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    <label
+                        for="password_confirmation"
+                        class="mb-2 block text-sm font-semibold text-gray-700"
+                    >
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                        class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                    >
+                </div>
+
+                <!-- Register Button -->
+                <button
+                    type="submit"
+                    class="w-full cursor-pointer rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Login Link -->
+            <p class="mt-7 text-center text-sm text-gray-600">
+                Already have an account?
+
+                <a
+                    href="{{ route('login') }}"
+                    class="font-semibold text-blue-600 transition hover:text-blue-700 hover:underline"
+                >
+                    Sign in here
+                </a>
+            </p>
+
+        </div>
 
     </div>
+
 </x-layouts.app>
